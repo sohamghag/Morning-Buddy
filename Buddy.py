@@ -6,7 +6,7 @@ st.set_page_config(page_title="Your Morning Buddy",layout="wide")
 
 st.markdown("""
 <style>
-.block-container {padding: 2rem 6rem;}      
+.block-container {padding: 2rem 1rem;}      
 </style>
 """, unsafe_allow_html=True)
 
@@ -47,35 +47,77 @@ with st.sidebar:
 
 # Home Page
 def get_home():
-    st.markdown("<h1>☀️ Your Morning Buddy</h1>", unsafe_allow_html=True)
-    st.markdown("---")
-    st.subheader("Thought of Your Day")
-    st.success(f"{get_random_quote()}")
+    # Main Title
+    st.markdown("<h1 style='text-align:center; font-size:40px; color:#ff9800;'>☀️ Your Morning Buddy</h1>", unsafe_allow_html=True)
+    st.markdown("<hr style='border:1px solid #ddd'>", unsafe_allow_html=True)
+
+    # Thought of the Day
+    st.markdown("<h2 style='text-align:center; color:#4CAF50;'>🌿 Thought of Your Day</h2>", unsafe_allow_html=True)
+
+    # Centered success message
+    st.markdown("""
+        <style>
+        .stAlert p { text-align: center; font-size:18px; font-style: italic; }
+        </style>
+    """, unsafe_allow_html=True)
+    st.success(f"✨ {get_random_quote()} ✨")
+
+    # Flexbox Styles
     st.markdown("""
        <style>
        .flex-container {
            display: flex;
-           align-items: center;  /* Vertically center items */
+           align-items: center; 
+           justify-content: center;
+           gap: 40px;
+           margin-top: 30px;
+           margin-bottom: 30px;
        }
        .flex-item {
            flex: 1;
+           text-align: center;
        }
        img {
-           max-width: 100%;
-           height: auto; /* maintain aspect ratio */
-           display: block;
-           margin: 0 auto;
+           max-width: 80%;
+           height: auto;
+           border-radius: 15px;
+           box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+       }
+       .routine-box {
+           background: #f9f9f9;
+           padding: 20px;
+           border-radius: 12px;
+           box-shadow: 0px 4px 10px rgba(0,0,0,0.05);
+           text-align: left;
+       }
+       .routine-box h3 {
+           color: #2196F3;
+           margin-bottom: 15px;
+           text-align:center;
+       }
+       .routine-box p {
+           font-size: 16px;
+           margin: 6px 0;
+       }
+       @media (max-width: 768px) {
+           .hide-on-mobile {
+               display: none !important;
+           }
+           img {
+               max-width: 100%;
+           }
        }
        </style>
-       """, unsafe_allow_html=True)
+    """, unsafe_allow_html=True)
 
+    # Image + Morning Routine
     st.markdown(f"""
        <div class="flex-container">
            <div class="flex-item">
                <img src="{get_random_image()}" alt="Random Image">
            </div>
-           <div class="flex-item" style="padding: 0px 20px">
-               <h3>Morning Routine</h3>
+           <div class="flex-item hide-on-mobile routine-box">
+               <h3>🌅 Morning Routine</h3>
                <p>💧 Start your day with a glass of water</p>
                <p>🤸‍♂️ Stretch for 5 minutes to wake up your body</p>
                <p>🥗 Eat a nutritious breakfast</p>
@@ -83,9 +125,11 @@ def get_home():
                <p>✅ Set one achievable goal for today</p>
            </div>
        </div>
-       """, unsafe_allow_html=True)
-    st.markdown("---")
-    st.markdown("<h6 style='text-align:center'>Use Sidebar to Access More Features</h6>",unsafe_allow_html=True)
+    """, unsafe_allow_html=True)
+
+    # Footer Note
+    st.markdown("<hr style='border:1px solid #ddd'>", unsafe_allow_html=True)
+    st.markdown("<h6 style='text-align:center; color:gray;'>📌 Use Sidebar to Explore More Features</h6>", unsafe_allow_html=True)
 
 # Weather Page
 def get_your_city_weather():
