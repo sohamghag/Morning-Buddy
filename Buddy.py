@@ -149,7 +149,7 @@ def get_your_city_weather():
 # News Page
 def get_news_by_interest():
     st.title("📰 Get News By Interest")
-    interest=st.selectbox("Select Your Interest",["Cricket","Gaming","Politics","Sexual","sdfdsfs"])
+    interest=st.text_input("Enter Your Interest Name",placeholder="Cricket")
     col1,col2,col3,col4,col5=st.columns(5)
     with col1:
      news_btn=st.button("Get News By Interest")
@@ -173,7 +173,10 @@ def get_news_by_interest():
                         news_summary = news_details(url[i])
                         st.title(f"{title[i]}")
                         st.markdown(f"<h5>Article URL :-  <a href={url[i]} >{url[i]} </a> </h5>  ", unsafe_allow_html=True)
-                        st.image(image_url[i])
+                        if image_url[i]:
+                            st.image(image_url[i])
+                        else:
+                            st.warning("Image Not Found")
                         st.markdown(f"<h4 style='font-weight=bold'>{news_summary}</h4>",unsafe_allow_html=True)
                 else:
                     break

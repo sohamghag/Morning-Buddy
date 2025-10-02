@@ -66,7 +66,7 @@ def get_news_details(interest:str):
     args:
     interest(str): interest name(eg: Cricket,Politics)
     returns:
-    dict : news details
+    list : news details
     """
     try:
         api_fetch=requests.get(f"https://newsapi.org/v2/everything?q={interest}&apiKey={news_api_key}&pageSize=5&sortBy=publishedAt")
@@ -76,6 +76,7 @@ def get_news_details(interest:str):
     except Exception as e:
         print(e)
         return f" Error {e}"
+
 def news_details(url):
     try:
         prompt = f"""
